@@ -19,7 +19,8 @@ Newest first. Each entry: date, what changed, what was learned, what's next.
   task branch `eon`
 - Smoke: scripts/smoke.sh: SMOKE OK (2026-10-26). Soak: 30 minutes, no traps, memory flat
 - SDK pin: the fork's main 068400d (2026-11-21). Next release: #37 (the launcher starts the game by itself, for
-  Steam Big Picture) and the update's retried move. #33, #35, #27, #28 and the stale pointers' fixes are in 1.3.2
+  Steam Big Picture) and the menus' red pointer. #33, #35, #27, #28, the stale pointers' fixes and the update's
+  retried move are in 1.3.2
 ## Log
 
 ### 2026-11-21 - The menus' pointer: a red arrow of its own (branch menu-pointer)
