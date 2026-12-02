@@ -33,6 +33,7 @@ Newest first. Each entry: date, what changed, what was learned, what's next.
 - Fix: k is the frame's aspect over the game's (16:9 with the flag, else 4:3), as the culling hook already takes it.
   Headless Serena: at 16:9 no widening (k 1), at FRAME_ASPECT_X100=239 "widened 1.344 times for the 2.390:1 frame (the
   game's 1.778:1)", as default.xbe's views; no traps.
+- Smoke OK, Europe and USA (072af03). main fast-forwarded.
 - Next: Harry or the reporter on Windows at 16:9 and ultrawide (Peru's car, Egypt's bike, Train Chase on foot).
 
 ### 2026-11-21 - The menus' pointer: a red arrow of its own (branch menu-pointer)
