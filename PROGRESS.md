@@ -23,6 +23,18 @@ Newest first. Each entry: date, what changed, what was learned, what's next.
   retried move are in 1.3.2
 ## Log
 
+### 2026-12-02 - #42: the driving missions' views a third too thin at 16:9 (branch issue-42-driving-fov)
+- Reported (DanKorell, 1920x1080): in Peru's car and Egypt's bike levels Bond looks thin and the car's wheels taller
+  than wide.
+- Cause: src/driving/widescreen.cpp took driving.xbe's views as 4:3 and divided every view's x scale by the frame's
+  aspect over 4:3. Logged headless (a temporary log in the 0x2111E0 hook): with the widescreen flag (0x35ED54 +0x4C)
+  set, the game passes aspect 1.7778 and builds a 16:9 projection itself (Serena: x scale 1.140, y 2.027, 9:16 apart),
+  so at 16:9 the hook narrowed it 1.333 times more. Train Chase the same (aspect 1.7778, 4 views at 1.6162).
+- Fix: k is the frame's aspect over the game's (16:9 with the flag, else 4:3), as the culling hook already takes it.
+  Headless Serena: at 16:9 no widening (k 1), at FRAME_ASPECT_X100=239 "widened 1.344 times for the 2.390:1 frame (the
+  game's 1.778:1)", as default.xbe's views; no traps.
+- Next: Harry or the reporter on Windows at 16:9 and ultrawide (Peru's car, Egypt's bike, Train Chase on foot).
+
 ### 2026-11-21 - The menus' pointer: a red arrow of its own (branch menu-pointer)
 
 Harry asked every game (passed on by the Agent Under Fire session) for a pointer of its own in the menus in place of
